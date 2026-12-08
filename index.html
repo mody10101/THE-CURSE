@@ -180,7 +180,7 @@ body::before{display:none!important}
 .vbox{max-width:760px;width:100%;text-align:center;border:3px solid #d89b45;border-radius:10px;background:linear-gradient(180deg,rgba(89,37,20,.97),rgba(43,18,15,.98));padding:26px 22px;box-shadow:0 12px 42px #000a,0 0 40px rgba(255,170,69,.3);font-family:'Cinzel',Georgia,serif;color:#ffe4ad;position:relative}
 .vbox h2{font-size:clamp(1.3rem,4.5vw,2rem);color:#ffd36d;letter-spacing:2px;text-shadow:0 0 12px rgba(255,173,55,.5);margin-bottom:6px}
 .vbox p.sub{color:#ffdbab;font-size:.85rem;margin-bottom:18px;font-family:'Special Elite',serif}
-.songs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.songs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .song{border:2px solid #e5a84f;border-radius:8px;padding:16px 12px;background:linear-gradient(180deg,#8f281b,#4b1715)}
 .song.win{box-shadow:0 0 22px rgba(255,211,109,.7)}
 .song .n{font-size:1.05rem;color:#ffe18a;margin-bottom:2px}.song .a{font-size:.85rem;color:#ffdbab;margin-bottom:12px;font-family:'Special Elite',serif}
@@ -772,16 +772,17 @@ setInterval(()=>{const g=id=>document.getElementById(id).textContent;
 <div id="vote" role="dialog" aria-label="Theme song vote"><div class="vbox"><button id="vclose">[CLOSE]</button>
 <h2>THE THEME SONG IS NOW UP FOR A VOTE</h2><p class="sub">Pick your favorite. Play them first if you like.</p>
 <div class="songs">
-<div class="song" data-i="0"><div class="n">Cowboys and Angels</div><div class="a">George Michael</div><a class="vb" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=George+Michael+Cowboys+and+Angels">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
-<div class="song" data-i="1"><div class="n">Louise</div><div class="a">TV Girl</div><a class="vb" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=TV+Girl+Louise">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
-</div></div></div>
+<div class="song" data-i="0"><div class="n">Louise</div><div class="a">TV Girl</div><a class="vb" target="_blank" rel="noopener" href="https://open.spotify.com/search/TV%20Girl%20Louise">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
+<div class="song" data-i="1"><div class="n">Say So</div><div class="a">Doja Cat</div><a class="vb" target="_blank" rel="noopener" href="https://open.spotify.com/search/Doja%20Cat%20Say%20So">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
+<div class="song" data-i="2"><div class="n">Rock Your Body</div><div class="a">Justin Timberlake</div><a class="vb" target="_blank" rel="noopener" href="https://open.spotify.com/search/Justin%20Timberlake%20Rock%20Your%20Body">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
+</div></div>
 <script id="vote-js">
 (()=>{
 const V=document.getElementById('vote'),K='gateThemeVotes',card=[...V.querySelectorAll('.song')];
-let st={v:[0,0],mine:-1};
-try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.v)st=r}catch(e){}
-function draw(){card.forEach((c,i)=>{c.querySelector('.c').textContent=st.v[i];c.querySelector('.vv').classList.toggle('on',st.mine===i);c.querySelector('.vv').textContent=st.mine===i?'YOUR VOTE':'VOTE';c.classList.toggle('win',st.v[i]>0&&st.v[i]>=st.v[1-i])})}
-card.forEach((c,i)=>{c.querySelector('.vv').onclick=()=>{if(st.mine===i)return;if(st.mine>=0)st.v[st.mine]--;st.v[i]++;st.mine=i;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}draw()};
+let st={v:card.map(()=>0),mine:-1};
+try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.v&&r.v.length===card.length&&r.ver===2)st=r}catch(e){}
+function draw(){card.forEach((c,i)=>{c.querySelector('.c').textContent=st.v[i];c.querySelector('.vv').classList.toggle('on',st.mine===i);c.querySelector('.vv').textContent=st.mine===i?'YOUR VOTE':'VOTE';c.classList.toggle('win',st.v[i]>0&&st.v[i]>=Math.max(...st.v))})}
+card.forEach((c,i)=>{c.querySelector('.vv').onclick=()=>{if(st.mine===i)return;if(st.mine>=0)st.v[st.mine]--;st.v[i]++;st.mine=i;try{localStorage.setItem(K,JSON.stringify(Object.assign({ver:2},st)))}catch(e){}draw()};
  c.querySelector('a').addEventListener('click',()=>{const m=document.getElementById('music');if(m&&!m.paused)m.pause()})});
 window.openVote=()=>{draw();V.classList.add('open')};
 function close(){V.classList.remove('open');const m=document.getElementById('music');if(m&&typeof Snd!=='undefined'&&Snd.on)m.play().catch(()=>{})}
