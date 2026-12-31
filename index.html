@@ -82,7 +82,7 @@ html, body { background:#10101b !important; color:#ffe6b0 !important; }
 body {
   font-family:'Special Elite', Georgia, serif !important;
   cursor:default !important;
-  background-image:linear-gradient(180deg,rgba(10,9,20,.12),rgba(13,8,12,.22)),url("assets/background-1.png") !important;
+  background-image:linear-gradient(180deg,rgba(10,9,20,.12),rgba(13,8,12,.22)),url("assets/image1.png") !important;
   background-size:cover !important; background-position:center center !important; background-repeat:no-repeat !important;
   background-attachment:fixed !important;
 }
@@ -135,12 +135,12 @@ h1 { font-size:clamp(2.6rem,7vw,4rem) !important; margin-bottom:12px !important;
 .translation { color:#e7b77e !important; }
 #mute { color:#ffe4ad !important; border:1px solid #e5a84f !important; background:rgba(65,25,18,.82) !important; border-radius:4px !important; }
 #intro {
-  background:linear-gradient(rgba(13,9,17,.48),rgba(25,10,8,.62)),url("assets/background-1.png") center/cover no-repeat !important;
+  background:linear-gradient(rgba(13,9,17,.48),rgba(25,10,8,.62)),url("assets/image1.png") center/cover no-repeat !important;
   color:#ffe4ad !important;
 }
 #intro h2 { font-size:clamp(2.6rem,7vw,4rem) !important; }
 #intro p { color:#ffe0ad !important; text-shadow:0 2px 8px #35130d !important; animation:none !important; }
-#game { background:linear-gradient(rgba(10,8,15,.55),rgba(30,12,9,.7)),url("assets/background-1.png") center/cover no-repeat !important; }
+#game { background:linear-gradient(rgba(10,8,15,.55),rgba(30,12,9,.7)),url("assets/image1.png") center/cover no-repeat !important; }
 #hud { color:#ffe18a !important; text-shadow:0 0 8px #a85a23 !important; }
 #msg { color:#ffe4ad !important; background:rgba(28,13,12,.86) !important; }
 #exitGame { color:#ffe4ad !important; border-color:#d89b45 !important; }
@@ -151,44 +151,6 @@ h1 { font-size:clamp(2.6rem,7vw,4rem) !important; margin-bottom:12px !important;
   .time-box { padding:9px 2px !important; }
 }
 
-</style>
-<style id="gate-v2">
-body::before{display:none!important}
-#fxwrap{position:fixed;inset:0;z-index:4;pointer-events:none}
-#fxwrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.aurora b{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.22;animation:aur 22s ease-in-out infinite alternate}
-.aurora b:nth-child(1){background:#ffb347;left:-20vmax;top:-25vmax}
-.aurora b:nth-child(2){background:#b3262b;right:-25vmax;bottom:-30vmax;animation-delay:-8s}
-.aurora b:nth-child(3){background:#2f8f6b;left:30vw;top:40vh;opacity:.12;animation-delay:-14s}
-@keyframes aur{to{transform:translate(8vmax,6vmax) scale(1.15)}}
-#lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:38px;display:flex;justify-content:space-around;z-index:30;pointer-events:none}
-#lights::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#1c100c;box-shadow:0 1px 2px #0008}
-#lights i{width:9px;height:15px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:bulb 2.4s var(--d) infinite ease-in-out}
-@keyframes bulb{0%,100%{opacity:.3}50%{opacity:1}}
-.xmas-sub{font-family:'Cinzel',Georgia,serif;color:#ffd36d;font-size:.95rem;letter-spacing:1.5px;margin:-18px 0 22px;text-shadow:0 0 10px rgba(255,190,85,.4)}
-.time-value.tick{animation:tk .45s ease-out}
-@keyframes tk{0%{transform:translateY(-6px) scale(1.12);opacity:.5}100%{transform:none;opacity:1}}
-.container{animation:cozy 6s ease-in-out infinite!important}
-@keyframes cozy{0%,100%{box-shadow:0 12px 42px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,221,157,.13),0 0 30px rgba(255,170,69,.2)}50%{box-shadow:0 12px 42px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,221,157,.18),0 0 60px rgba(255,170,69,.42)}}
-@media(max-width:600px){.xmas-sub{font-size:.72rem;margin:-6px 0 12px}#lights{height:30px}}
-@media(prefers-reduced-motion:reduce){.aurora b,#lights i,.container{animation:none!important}}
-</style>
-<style id="vote-css">
-#vote{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(14,8,12,.88);backdrop-filter:blur(4px);padding:16px;overflow:auto}
-#vote.open{display:flex}
-.vbox{max-width:760px;width:100%;text-align:center;border:3px solid #d89b45;border-radius:10px;background:linear-gradient(180deg,rgba(89,37,20,.97),rgba(43,18,15,.98));padding:26px 22px;box-shadow:0 12px 42px #000a,0 0 40px rgba(255,170,69,.3);font-family:'Cinzel',Georgia,serif;color:#ffe4ad;position:relative}
-.vbox h2{font-size:clamp(1.3rem,4.5vw,2rem);color:#ffd36d;letter-spacing:2px;text-shadow:0 0 12px rgba(255,173,55,.5);margin-bottom:6px}
-.vbox p.sub{color:#ffdbab;font-size:.85rem;margin-bottom:18px;font-family:'Special Elite',serif}
-.songs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.song{border:2px solid #e5a84f;border-radius:8px;padding:16px 12px;background:linear-gradient(180deg,#8f281b,#4b1715)}
-.song.win{box-shadow:0 0 22px rgba(255,211,109,.7)}
-.song .n{font-size:1.05rem;color:#ffe18a;margin-bottom:2px}.song .a{font-size:.85rem;color:#ffdbab;margin-bottom:12px;font-family:'Special Elite',serif}
-.song .c{font-size:1.6rem;color:#fff;margin:6px 0 10px;font-family:'VT323',monospace}
-.vb{display:block;width:100%;margin:6px 0;padding:9px 6px;font-family:'Cinzel',Georgia,serif;font-size:.85rem;letter-spacing:1px;color:#ffe4ad;text-decoration:none;cursor:pointer;border:2px solid #e5a84f;border-radius:5px;background:linear-gradient(180deg,#9a3b22,#632017)}
-.vb:hover,.vb.on{color:#4b1b13;background:linear-gradient(180deg,#ffdf8e,#e7a84f)}
-#vclose{position:absolute;top:8px;right:10px;background:none;border:1px solid #d89b45;color:#ffe4ad;font-family:'VT323',monospace;font-size:1.2rem;padding:2px 10px;cursor:pointer}
-@media(max-width:560px){.songs{grid-template-columns:1fr}.vbox{padding:34px 14px 18px}}
 </style>
 </head>
 <body>
@@ -225,8 +187,8 @@ body::before{display:none!important}
 </div>
 <div id="scare"></div>
 
-<audio id="music" loop preload="auto" playsinline src="assets/music.mp3"></audio>
-<audio id="jump" playsinline preload="none"></audio>
+<audio id="music" loop preload="auto" playsinline src="assets/audio2.mp3"></audio>
+<audio id="jump" playsinline preload="none" src="assets/audio3.mp3" data-src="assets/audio3.mp3"></audio>
 
 <script>
 /* ---------- COUNTDOWN ---------- */
@@ -252,7 +214,7 @@ function decodeSignal(){
 
 function showHint(){
   $('transmission').innerText='[HINT]';
-  const t=document.createElement('div');t.className='translation';t.innerText='Touch the gate word five times';
+  const t=document.createElement('div');t.className='translation';t.innerText='Ask Mody how to play the mini game';
   $('transmission').appendChild(t);Snd.hit();
 }
 /* ---------- CANVAS SETUP ---------- */
@@ -430,7 +392,7 @@ for(let i=0;i<22;i++)splat(Math.random()*W,Math.random()*H,.8+Math.random()*.8);
 addEventListener('click',e=>{if(e.target.closest('#game,#intro,#mute'))return;splat(e.clientX,e.clientY,1.2)});
 
 /* ---------- MAIN LOOP ---------- */
-function loop(t){} /* old horror canvases are hidden in the Christmas theme, so their loop is off to save battery */
+function loop(t){drawFlow(t);drawGlitch();drawDrips();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
 /* ---------- CREEPY SOUND (generated live with Web Audio) ---------- */
@@ -498,7 +460,7 @@ $('intro').addEventListener('click',()=>{
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   Snd.start();
   $('music').play().catch(()=>{});
-  const j=$('jump');j.play().then(()=>j.pause()).catch(()=>{}); // unlock with a silent clip so nothing audible plays
+  const j=$('jump');j.muted=true;j.play().then(()=>j.pause()).catch(()=>{}); // unlock with a silent clip so nothing audible plays
     $('intro').style.opacity=0;setTimeout(()=>$('intro').remove(),1500);
 });
 ['touchend','click'].forEach(ev=>addEventListener(ev,()=>{if(!$('intro')&&Snd.on&&$('music').paused&&!scaring&&!(G&&G.open))$('music').play().catch(()=>{})}));
@@ -511,12 +473,12 @@ $('mute').onclick=()=>{Snd.setOn(!Snd.on);$('mute').innerText='SOUND: '+(Snd.on?
 let tClicks=0,tTimer;
 $('title').addEventListener('click',()=>{
   tClicks++;clearTimeout(tTimer);tTimer=setTimeout(()=>tClicks=0,1500);
-  if(tClicks>=5){tClicks=0;openVote()}
+  if(tClicks>=5){tClicks=0;revealSong()}
 });
 let typed='';
 addEventListener('keydown',e=>{
   if(e.key==='Escape')closeGame();
-  typed=(typed+e.key.toLowerCase()).slice(-4);
+  typed=(typed+e.key.toLowerCase()).slice(-4);if(typed==='soul')openGame();
 });
 $('exitGame').onclick=()=>closeGame();
 
@@ -603,7 +565,7 @@ gImg.onload=()=>{ // soften the picture's edges so its dark background melts int
   const m=o.createRadialGradient(0,0,0,0,0,w/2);m.addColorStop(0,'#000');m.addColorStop(.8,'#000');m.addColorStop(1,'rgba(0,0,0,0)');
   o.fillStyle=m;o.fillRect(-w/2,-w/2,w,w);o.restore();gReady=true;
 };
-gImg.src='assets/background-3.jpg';
+gImg.src='assets/image4.jpg';
 function drawGhost(x,y,t,px){
   if(!gReady)return drawGhostVec(x,y,t,px);
   const hh=270,ww=hh*gOff.width/gOff.height,pulse=1+Math.sin(t*.006)*.03;
@@ -722,72 +684,48 @@ $('morseIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.p
 })();
 </script>
 
-<div class="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
-<div id="fxwrap" aria-hidden="true"><canvas id="snowfx"></canvas></div>
-<div id="lights" aria-hidden="true"></div>
-<script id="gate-v2-script">
-(()=>{
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* string lights */
-const L=document.getElementById('lights'),cols=['#ff4d4d','#ffd36d','#5ee08a','#6cc7ff','#ff9de2'];
-function lights(){L.innerHTML='';const n=Math.ceil(innerWidth/38);
- for(let i=0;i<n;i++){const b=document.createElement('i');
-  b.style.cssText='--c:'+cols[i%5]+';--d:'+(i*.37%2.4).toFixed(2)+'s;margin-top:'+(Math.sin(i/n*Math.PI*Math.max(2,Math.round(n/9)))*5+7).toFixed(1)+'px';L.appendChild(b)}}
-lights();addEventListener('resize',lights);
-/* snow and shooting stars */
-const c=document.getElementById('snowfx'),x=c.getContext('2d');
-let W,H,F=[],wind=0,tw=0,shoot=null,conf=[];
-function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
- const n=Math.min(rm?40:230,Math.floor(W*H/8500));
- F=Array.from({length:n},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,r:.8+z*2.6,v:.25+z*1.1,p:Math.random()*6.28}})}
-size();addEventListener('resize',size);
-addEventListener('pointermove',e=>{tw=(e.clientX/W-.5)*1.6},{passive:true});
-function frame(){
- x.clearRect(0,0,W,H);wind+=(tw-wind)*.02;x.fillStyle='#fff';
- for(const f of F){f.p+=.012;f.x+=Math.sin(f.p)*.35*f.z+wind*(.3+f.z);f.y+=f.v;
-  if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
-  x.globalAlpha=.35+f.z*.6;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
- x.globalAlpha=1;
- if(!shoot&&!rm&&Math.random()<.0018)shoot={x:Math.random()*W*.7,y:20+Math.random()*H*.25,l:0};
- if(shoot){const s=shoot;s.l++;s.x+=9;s.y+=4;const a=Math.max(0,1-s.l/50),g=x.createLinearGradient(s.x,s.y,s.x-90,s.y-40);
-  g.addColorStop(0,'rgba(255,240,200,'+a+')');g.addColorStop(1,'rgba(255,240,200,0)');
-  x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-90,s.y-40);x.stroke();if(s.l>50)shoot=null}
-
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-/* Christmas countdown line */
-const ds=document.querySelector('.date-sub'),xs=document.createElement('div');xs.className='xmas-sub';ds.after(xs);
-function xmas(){const n=new Date(),t=new Date(n.getFullYear(),11,25),d=Math.ceil((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
- xs.textContent=d>1?'\u2744 '+d+' days until Christmas \u2744':d===1?'\u2744 Christmas is tomorrow \u2744':d===0?'\ud83c\udf84 Merry Christmas! \ud83c\udf84':'';xs.style.display=xs.textContent?'':'none'}
-xmas();setInterval(xmas,6e4);
-/* digit tick + live tab title + zero celebration */
-['days','hours','minutes','seconds'].forEach(id=>{const e=document.getElementById(id);
- new MutationObserver(()=>{if(rm)return;e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}).observe(e,{childList:true,characterData:true,subtree:true})});
-let done=false;
-setInterval(()=>{const g=id=>document.getElementById(id).textContent;
- document.title='THE GATE \u00b7 '+g('days')+'d '+g('hours')+'h '+g('minutes')+'m';
- if(!done&&typeof targetDate!=='undefined'&&Date.now()>=targetDate){done=true;document.title='THE GATE \u00b7 IT IS TIME'}},1000);
-})();
+<style>
+@keyframes fade{from{opacity:0}}
+#reveal{position:fixed;inset:0;z-index:2000;display:none;place-content:center;justify-items:center;gap:26px;overflow:hidden;background:radial-gradient(circle,#8a1c5c,#12020c 75%);color:#fff;text-align:center;font-family:Georgia,serif;padding:20px}
+#reveal.on{display:grid;animation:fade 1.2s ease both}
+#reveal .disc{width:min(56vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd1e6 0 4%,#ff4fa3 5% 30%,transparent 31%),repeating-radial-gradient(circle,#111 0 3px,#2b2b2b 4px 5px);box-shadow:0 0 70px #ff7ac0;animation:pop .7s cubic-bezier(.2,1.7,.4,1) both,spin 1.8s .7s linear infinite}
+#reveal h3{margin:0;font-size:clamp(48px,14vw,120px);font-style:italic;text-shadow:0 0 24px #ff4fa3,4px 4px 0 #c2186b;animation:fade 1.2s ease-out both}
+#reveal p{margin:0;font-size:22px;animation:pop .6s .6s both}
+#reveal .ray{position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(#ffffff26 0 8deg,transparent 8deg 20deg);animation:spin 9s linear infinite}
+#reveal .bit{position:absolute;top:50%;left:50%;width:10px;height:16px;animation:burst 1.6s ease-out forwards}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#reveal,#reveal *{animation:none!important}#reveal .bit,#reveal .ray{display:none}}
+</style>
+<div id="reveal" aria-live="polite"></div>
+<script>
+// SET THE START HERE: second of the song (1:05 is 65)
+window.SONG_START = 0:01;
 </script>
-<div id="vote" role="dialog" aria-label="Theme song vote"><div class="vbox"><button id="vclose">[CLOSE]</button>
-<h2>THE THEME SONG IS NOW UP FOR A VOTE</h2><p class="sub">Pick your favorite. Play them first if you like.</p>
-<div class="songs">
-<div class="song" data-i="0"><div class="n">Louise</div><div class="a">TV Girl</div><a class="vb" target="_blank" rel="noopener" href="https://open.spotify.com/search/TV%20Girl%20Louise">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
-<div class="song" data-i="1"><div class="n">Say So</div><div class="a">Doja Cat</div><a class="vb" target="_blank" rel="noopener" href="https://open.spotify.com/search/Doja%20Cat%20Say%20So">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
-<div class="song" data-i="2"><div class="n">Rock Your Body</div><div class="a">Justin Timberlake</div><a class="vb" target="_blank" rel="noopener" href="https://open.spotify.com/search/Justin%20Timberlake%20Rock%20Your%20Body">&#9654; PLAY THE SONG</a><button class="vb vv">VOTE</button><div class="c">0</div></div>
-</div></div>
-<script id="vote-js">
+<script>
 (()=>{
-const V=document.getElementById('vote'),K='gateThemeVotes',card=[...V.querySelectorAll('.song')];
-let st={v:card.map(()=>0),mine:-1};
-try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.v&&r.v.length===card.length&&r.ver===2)st=r}catch(e){}
-function draw(){card.forEach((c,i)=>{c.querySelector('.c').textContent=st.v[i];c.querySelector('.vv').classList.toggle('on',st.mine===i);c.querySelector('.vv').textContent=st.mine===i?'YOUR VOTE':'VOTE';c.classList.toggle('win',st.v[i]>0&&st.v[i]>=Math.max(...st.v))})}
-card.forEach((c,i)=>{c.querySelector('.vv').onclick=()=>{if(st.mine===i)return;if(st.mine>=0)st.v[st.mine]--;st.v[i]++;st.mine=i;try{localStorage.setItem(K,JSON.stringify(Object.assign({ver:2},st)))}catch(e){}draw()};
- c.querySelector('a').addEventListener('click',()=>{const m=document.getElementById('music');if(m&&!m.paused)m.pause()})});
-window.openVote=()=>{draw();V.classList.add('open')};
-function close(){V.classList.remove('open');const m=document.getElementById('music');if(m&&typeof Snd!=='undefined'&&Snd.on)m.play().catch(()=>{})}
-document.getElementById('vclose').onclick=close;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&V.classList.contains('open'))close()});
+  const m=document.getElementById('music'),box=document.getElementById('reveal');
+  const from=()=>Number(window.SONG_START)||0;
+  const seek=()=>{try{m.currentTime=from()}catch(e){}};
+  let missing=false;
+  m.addEventListener('error',()=>missing=true);
+  let busy=false;
+  m.addEventListener('ended',()=>{seek();m.play().catch(()=>{})});
+  window.revealSong=()=>{
+    if(busy)return;busy=true;
+    missing=false;m.loop=false;m.src='say-so.mp3';m.muted=true;m.play().catch(()=>{}); // unlock inside the tap
+    box.className='on';
+    box.innerHTML='<div class="disc"></div>';
+    setTimeout(()=>{
+      box.innerHTML='<div class="ray"></div><div class="disc"></div><h3>Say So</h3><p>'+(missing?'Put say-so.mp3 in the same folder as this page':'Doja Cat')+'</p>';
+      for(let i=0;i<60;i++){const c=document.createElement('i');c.className='bit';
+        const g=Math.random()*6.28,d=150+Math.random()*500;
+        c.style.cssText='background:'+['#fff','#ff4fa3','#ffd34d','#7ee8ff'][i%4]+';--x:'+Math.cos(g)*d+'px;--y:'+Math.sin(g)*d+'px';box.appendChild(c)}
+      seek();m.muted=!Snd.on;m.play().catch(()=>{});
+      setTimeout(()=>{box.className='';box.innerHTML='';busy=false},5000);
+    },1800);
+  };
 })();
 </script>
 </body>
